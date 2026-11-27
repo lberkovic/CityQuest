@@ -13,7 +13,8 @@
 
         <q-toolbar-title> Quasar App </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+          <q-btn flat label="Prijava" to="prijava" />
+          <q-btn flat label="Registracija" to="registracija" />
       </q-toolbar>
     </q-header>
 

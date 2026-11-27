@@ -5,6 +5,7 @@ const routes = [
     children: [
       { path: '', component: () => import('@/pages/HomePage.vue') },
       { path: 'prijava', component: () => import('@/pages/PrijavaPage.vue') },
+      { path: 'registracija', component: () => import('@/pages/RegistracijaPage.vue') },
       { path: 'gradovi', component: () => import('@/pages/GradoviPage.vue') },
       { path: 'rute', component: () => import('@/pages/RutePage.vue') },
       { path: 'nagrade', component: () => import('@/pages/NagradePage.vue') },
