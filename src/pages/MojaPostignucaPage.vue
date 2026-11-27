@@ -1,4 +1,13 @@
 <template>
+<div class="back-container">
+    <q-btn
+      flat
+      icon="arrow_back"
+      label="Nazad"
+      to="/profil"
+      color="blue-grey-9"
+    />
+  </div>
   <q-page class="page q-pa-lg text-center">
     <h3 class="text-weight-bold">Moja postignuća</h3>
     <p>

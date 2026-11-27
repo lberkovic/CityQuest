@@ -11,7 +11,7 @@
           @click="toggleLeftDrawer"
         />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+        <q-toolbar-title> CityQuest </q-toolbar-title>
 
           <q-btn
           label="Prijava" to="/prijava"
@@ -31,7 +31,7 @@
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
-        <q-item-label header> Essential Links </q-item-label>
+        <q-item-label header> Brza traka </q-item-label>
 
         <EssentialLink
           v-for="link in linksList"
@@ -47,53 +47,49 @@
   </q-layout>
 </template>
 
+
 <script setup>
 import { ref } from 'vue'
 import EssentialLink from '@/components/EssentialLink.vue'
 
 const linksList = [
   {
-    label: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev'
+    label: 'Početna',
+    caption: 'Početna stranica',
+    icon: 'home',
+    goTo: '/'
   },
   {
-    label: 'GitHub',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework'
+    label: 'Profil',
+    caption: 'Moj korisnički profil',
+    icon: 'person',
+    goTo: '/profil'
   },
   {
-    label: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev'
+    label: 'Partneri',
+    caption: 'Naši partneri',
+    icon: 'handshake',
+    goTo: '/partneri'
   },
   {
-    label: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev'
+    label: 'O nama',
+    caption: 'Informacije o CityQuestu',
+    icon: 'info',
+    goTo: '/o-nama'
   },
   {
-    label: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev'
+    label: 'Ljestvica',
+    caption: 'Top 100 igrača',
+    icon: 'leaderboard',
+    goTo: '/ljestvica'
   },
   {
-    label: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev'
-  },
-  {
-    label: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev'
+    label: 'Nagrade',
+    caption: 'Potencijalne nagrade',
+    icon: 'emoji_events',
+    goTo: '/nagrade'
   }
+  
 ]
 
 const leftDrawerOpen = ref(false)
@@ -102,3 +98,4 @@ function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value
 }
 </script>
+
