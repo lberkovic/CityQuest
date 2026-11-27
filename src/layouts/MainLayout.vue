@@ -13,8 +13,19 @@
 
         <q-toolbar-title> Quasar App </q-toolbar-title>
 
-          <q-btn flat label="Prijava" to="prijava" />
-          <q-btn flat label="Registracija" to="registracija" />
+          <q-btn
+          label="Prijava" to="/prijava"
+          color="white"
+          text-color="blue-grey-10"
+          />
+
+          <q-btn
+          label="Registracija" to="/registracija"
+          color="white"
+          text-color="blue-grey-10"
+          class="q-ml-sm"
+          />
+
       </q-toolbar>
     </q-header>
 
