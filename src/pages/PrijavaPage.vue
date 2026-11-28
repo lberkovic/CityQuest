@@ -1,31 +1,53 @@
 <template>
   <q-page class="page q-pa-lg text-center">
-    <h3 class="text-weight-bold">Prijava</h3>
-    <p>
-      Prijavite se u svoj korisnički račun i nastavite svoju CityQuest avanturu.
-      Pristupite svojim rutama, postignućima i osvojenim nagradama.
-    </p>
-    <q-form class="q-gutter-md registration-form">
 
-      <q-input outlined v-model="email" label="E-mail" />
+    <q-card class="registration-card q-pa-lg">
+      <q-icon name="person_pin" color="primary" size="45px" />
 
-      <q-input outlined v-model="lozinka" label="Lozinka" type="password" />
+      <h3 class="text-weight-bold">Prijava</h3>
+      <p>
+        Prijavite se u svoj korisnički račun i nastavite svoju CityQuest avanturu.
+        Pristupite svojim rutama, postignućima i osvojenim nagradama.
+      </p>
 
-    </q-form>
+      <q-form class="q-gutter-md registration-form">
+        <q-input outlined v-model="email" label="E-mail" />
 
-    <div class="text-center q-mt-md">
-  <q-btn color="primary" label="Prijavi se" />
-</div>
+        <q-input outlined v-model="lozinka" label="Lozinka" type="password" />
+
+        <div class="text-right q-mt-sm">
+          <a href="" class="text-primary">Zaboravljena lozinka?</a>
+        </div>
+      </q-form>
+
+      <div class="text-center q-mt-md">
+        <q-btn
+          color="primary"
+          label="Prijavi se"
+        />
+      </div>
+
+    </q-card>
+
   </q-page>
 </template>
 
 <script setup>
-//
+import { ref } from 'vue'
+
+const email = ref('')
+const lozinka = ref('')
 </script>
 
 <style scoped>
 .page {
-  background-color: #f4f6f8;
+  background-color: #eaf1f8;
+}
+
+.registration-card {
+  max-width: 500px;
+  margin: 20px auto;
+  border-radius: 12px;
 }
 
 h3 {
@@ -43,5 +65,10 @@ p {
 .registration-form {
   max-width: 450px;
   margin: 30px auto 0;
+}
+
+a {
+  text-decoration: none;
+  font-size: 14px;
 }
 </style>
