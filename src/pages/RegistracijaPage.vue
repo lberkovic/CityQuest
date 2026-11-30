@@ -1,7 +1,7 @@
 <template>
   <q-page class="page q-pa-lg text-center">
 
-    <q-card class="registration-card q-pa-lg">
+     <q-card class="registration-card q-pa-lg">
       <q-icon name="explore" color="primary" size="45px" />
 
       <h3 class="text-weight-bold">Registracija</h3>
@@ -10,39 +10,70 @@
         istraživati gradove, prikupljati bodove i osvajati nagrade.
       </p>
 
-      <q-form class="q-gutter-md registration-form">
+      <q-form @submit="Registriraj" class="q-gutter-md registration-form">
 
         <div class="row q-col-gutter-md">
           <div class="col-6">
-            <q-input outlined v-model="ime" label="Ime" />
+            <q-input outlined v-model="ime" label="Ime"
+            :rules="[v => !!v.trim() || 'Unesite ime']" />
           </div>
 
           <div class="col-6">
-            <q-input outlined v-model="prezime" label="Prezime" />
+            <q-input outlined v-model="prezime" label="Prezime" 
+            :rules="[v => !!v.trim() || 'Unesite prezime']" />
           </div>
         </div>
 
-        <q-input outlined v-model="email" label="E-mail" />
+        <q-input outlined v-model="korisnickoIme" label="Korisničko ime" 
+        :rules="[v => !!v.trim() || 'Unesite korisničko ime']" />
 
-        <q-input outlined v-model="korisnickoIme" label="Korisničko ime" />
 
-        <q-input outlined v-model="lozinka" label="Lozinka" type="password" />
+        <q-input outlined v-model="email" label="E-mail" type="email" 
+         :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
 
-        <q-input outlined v-model="potvrdaLozinke" label="Potvrdi lozinku" type="password" />
+        
+        <q-input outlined v-model="lozinka" label="Lozinka" :type="isPwd ? 'password' : 'text'" 
+        :rules="[v => v.length >= 6 || 'Lozinka mora imati najmanje 6 znakova']"
+        >
+            <template #append>
+    <q-icon
+            :name="isPwd ? 'visibility_off' : 'visibility'"
+            class="cursor-pointer"
+            @click="isPwd = !isPwd"
+          />
+      </template>
+      </q-input>
+
+        <q-input outlined v-model="potvrdaLozinke" label="Potvrdi lozinku" :type="isPwd2 ? 'password' : 'text'" 
+        :rules="[v => v === lozinka || 'Lozinke se ne podudaraju']"
+        >
+            <template #append>
+    <q-icon
+            :name="isPwd2 ? 'visibility_off' : 'visibility'"
+            class="cursor-pointer"
+            @click="isPwd2 = !isPwd2"
+          />
+      </template>
+      </q-input>
 
         <q-checkbox
           v-model="uvjeti"
           label="Slažem se s uvjetima korištenja i pravilima privatnosti"
         />
-      </q-form>
 
-      <div class="text-center q-mt-md">
+      <q-banner v-if="greska" class="bg-grey-3 text-dark">
+         {{ greska }}
+      </q-banner>
+
+        <div class="text-center q-mt-md">
         <q-btn
           color="primary"
+          type="submit"
           label="Registriraj se"
           :disable="!uvjeti"
         />
       </div>
+      </q-form>
 
     </q-card>
 
@@ -51,6 +82,10 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { register } from '@/services/auth'
+
+const router = useRouter()
 
 const uvjeti = ref(false)
 const ime = ref('')
@@ -59,6 +94,22 @@ const email = ref('')
 const korisnickoIme = ref('')
 const lozinka = ref('')
 const potvrdaLozinke = ref('')
+const greska = ref('')
+
+const isPwd = ref(true)
+const isPwd2 = ref(true)
+
+function Registriraj()  {
+  greska.value= ''
+
+    try {
+    register(ime.value, prezime.value, email.value, korisnickoIme.value, lozinka.value);
+    router.push('/profil');
+  } catch (e) {
+    greska.value = e.message;
+  }
+}
+
 </script>
 
 <style scoped>

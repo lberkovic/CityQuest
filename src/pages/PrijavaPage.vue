@@ -13,11 +13,26 @@
       <q-form class="q-gutter-md registration-form">
         <q-input outlined v-model="email" label="E-mail" />
 
-        <q-input outlined v-model="lozinka" label="Lozinka" type="password" />
+        <q-input outlined v-model="lozinka" label="Lozinka" :type="isPwd ? 'password' : 'text'" 
+        >
+            <template #append>
+    <q-icon
+            :name="isPwd ? 'visibility_off' : 'visibility'"
+            class="cursor-pointer"
+            @click="isPwd = !isPwd"
+          />
+      </template>
+      </q-input>
 
         <div class="text-right q-mt-sm">
           <a href="" class="text-primary">Zaboravljena lozinka?</a>
         </div>
+        <div class="text-right q-mt-sm">
+       <router-link to="/registracija" class="text-primary" style="text-decoration: none;">
+      Nemate račun? Registrirajte se
+      </router-link>
+        </div>
+        
       </q-form>
 
       <div class="text-center q-mt-md">
@@ -37,6 +52,7 @@ import { ref } from 'vue'
 
 const email = ref('')
 const lozinka = ref('')
+const isPwd = ref(true)
 </script>
 
 <style scoped>
