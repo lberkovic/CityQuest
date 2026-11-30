@@ -61,6 +61,7 @@ const privateMenu = [
   },
   {
     label: 'Ljestvica',
+    to: '/ljestvica'
   },
   {
     label: 'Nagrade',
