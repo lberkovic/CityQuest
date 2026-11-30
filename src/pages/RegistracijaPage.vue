@@ -27,6 +27,9 @@
         <q-input outlined v-model="korisnickoIme" label="Korisničko ime" 
         :rules="[v => !!v.trim() || 'Unesite korisničko ime']" />
 
+        <q-input v-model="grad" label="Grad" outlined
+        :rules="[v => !!v.trim() || 'Unesite grad']" />
+
 
         <q-input outlined v-model="email" label="E-mail" type="email" 
          :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
@@ -91,6 +94,7 @@ const uvjeti = ref(false)
 const ime = ref('')
 const prezime = ref('')
 const email = ref('')
+const grad = ref('');
 const korisnickoIme = ref('')
 const lozinka = ref('')
 const potvrdaLozinke = ref('')
@@ -103,7 +107,7 @@ function Registriraj()  {
   greska.value= ''
 
     try {
-    register(ime.value, prezime.value, email.value, korisnickoIme.value, lozinka.value);
+    register(ime.value, prezime.value, email.value, korisnickoIme.value,grad.value, lozinka.value);
     router.push('/profil');
   } catch (e) {
     greska.value = e.message;

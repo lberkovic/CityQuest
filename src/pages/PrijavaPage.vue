@@ -10,23 +10,39 @@
         Pristupite svojim rutama, postignućima i osvojenim nagradama.
       </p>
 
-      <q-form class="q-gutter-md registration-form">
+      <q-form @submit="prijavi" class="q-gutter-md" style="max-width: 420px">
         <q-input outlined v-model="email" label="E-mail" type="email" 
          :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
 
-        <q-input outlined v-model="lozinka" label="Lozinka" :type="isPwd ? 'password' : 'text'" 
+        <q-input outlined v-model="lozinka" label="Lozinka" 
+          :type="isPwd ? 'password' : 'text'"
         >
-            <template #append>
-    <q-icon
-            :name="isPwd ? 'visibility_off' : 'visibility'"
-            class="cursor-pointer"
-            @click="isPwd = !isPwd"
+          <template v-slot:append>
+            <q-icon
+              :name="isPwd ? 'visibility_off' : 'visibility'"
+              class="cursor-pointer"
+              @click="isPwd = !isPwd"
+            />
+          </template>
+        </q-input>
+
+        <q-banner v-if="greska" class="bg-grey-3 text-dark">
+          {{ greska }}
+        </q-banner>
+
+        <div class="text-center q-mt-md">
+          <q-btn
+            type="submit"
+            label="Prijavi se"
+            color="dark"
           />
-      </template>
-      </q-input>
+        </div>
 
         <div class="text-right q-mt-sm">
-          <a href="" class="text-primary">Zaboravljena lozinka?</a>
+          <a href="#" class="text-primary"
+            @click.prevent="popupLozinka = true">
+            Zaboravljena lozinka?
+          </a>
         </div>
         <div class="text-right q-mt-sm">
        <router-link to="/registracija" class="text-primary" style="text-decoration: none;">
@@ -36,24 +52,91 @@
         
       </q-form>
 
-      <div class="text-center q-mt-md">
-        <q-btn
-          color="primary"
-          label="Prijavi se"
-        />
-      </div>
 
     </q-card>
 
+    <q-dialog v-model="popupLozinka">
+  <q-card style="width: 350px; max-width: 90vw;">
+
+    <q-card-section>
+      <div class="text-h6">Zaboravljena lozinka?</div>
+
+      <p>
+        Unesite svoju e-mail adresu kako biste zatražili
+        promjenu lozinke.
+      </p>
+    </q-card-section>
+
+    <q-form @submit="posaljiZahtjev">
+
+      <q-card-section>
+        <q-input
+          outlined
+          v-model="emailZaLozinku"
+          label="E-mail"
+          type="email"
+          lazy-rules
+          :rules="[
+            v => !!v || 'Unesite e-mail adresu',
+            v => /.+@.+\..+/.test(v) || 'Unesite ispravnu e-mail adresu'
+          ]"
+        />
+      </q-card-section>
+
+      <q-card-actions align="right">
+        <q-btn
+          flat
+          label="Odustani"
+          color="grey"
+          v-close-popup
+        />
+
+        <q-btn
+          label="Pošalji"
+          color="dark"
+          type="submit"
+        />
+      </q-card-actions>
+
+    </q-form>
+
+  </q-card>
+</q-dialog>
   </q-page>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router';
+import { login } from '../services/auth';
+const route = useRoute();
+const router = useRouter();
+const email = ref('');
+const lozinka = ref('');
+const greska = ref('');
+const isPwd = ref(true);
+const popupLozinka = ref(false)
+const emailZaLozinku = ref('')
 
-const email = ref('')
-const lozinka = ref('')
-const isPwd = ref(true)
+function prijavi() {
+  greska.value = '';
+  try {
+    login(email.value, lozinka.value);
+    const next = route.query.redirect;
+    const destination = typeof next === 'string' &&
+      next.startsWith('/') && !next.startsWith('//') ? next : '/profil';
+    router.push(destination);
+  } catch (e) {
+    greska.value = e.message;
+  }
+}
+
+function posaljiZahtjev() {
+  alert('Zahtjev za promjenu lozinke je poslan.')
+
+  popupLozinka.value = false
+  emailZaLozinku.value = ''
+}
 </script>
 
 <style scoped>

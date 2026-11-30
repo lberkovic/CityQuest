@@ -28,14 +28,15 @@ function saveSession(user) {
     ime: user.ime,
     prezime: user.prezime,
     email: user.email,
-    korisnickoIme: user.korisnickoIme
+    korisnickoIme: user.korisnickoIme,
+    grad: user.grad
   }
 
   localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser))
   currentUser.value = safeUser
 }
 
-export function register(ime, prezime, email, korisnickoIme, lozinka) {
+export function register(ime, prezime, email, korisnickoIme, grad, lozinka) {
   const users = readUsers()
 
   const cleanEmail = email.trim().toLowerCase()
@@ -50,13 +51,11 @@ export function register(ime, prezime, email, korisnickoIme, lozinka) {
     prezime: prezime.trim(),
     email: cleanEmail,
     korisnickoIme: korisnickoIme.trim(),
+    grad: grad,
     lozinka: lozinka
   }
-
   users.push(user)
-
   localStorage.setItem(USERS_KEY, JSON.stringify(users))
-
   saveSession(user)
 }
 
@@ -74,7 +73,24 @@ export function login(email, lozinka) {
   saveSession(user)
 }
 
+export function updateProfile(ime, prezime, email, grad) {
+  if (!currentUser.value) throw new Error('Niste prijavljeni.');
+  const users = readUsers();
+  const cleanEmail = email.trim().toLowerCase();
+  if (users.some(u => u.email === cleanEmail && u.id !== currentUser.value.id)) {
+    throw new Error('E-adresa pripada drugom korisniku.');
+  }
+  const index = users.findIndex(u => u.id === currentUser.value.id);
+  if (index === -1) throw new Error('Korisnički račun nije pronađen.');
+  users[index].ime = ime.trim();
+  users[index].prezime = prezime.trim();
+  users[index].email = cleanEmail;
+  users[index].grad = grad.trim();
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  saveSession(users[index]);
+}
+ 
 export function logout() {
-  localStorage.removeItem(SESSION_KEY)
-  currentUser.value = null
+  localStorage.removeItem(SESSION_KEY);
+  currentUser.value = null;
 }
