@@ -11,7 +11,8 @@
       </p>
 
       <q-form class="q-gutter-md registration-form">
-        <q-input outlined v-model="email" label="E-mail" />
+        <q-input outlined v-model="email" label="E-mail" type="email" 
+         :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
 
         <q-input outlined v-model="lozinka" label="Lozinka" :type="isPwd ? 'password' : 'text'" 
         >
