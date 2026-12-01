@@ -19,8 +19,54 @@
           razinu. Također možete pogledati svoja postignuća,
           rute i nagrade.
         </p>
-
+      
       </div>
+
+      <q-card class="profile-card q-mt-xl">
+
+        <q-card-section>
+
+          <div class="text-h6 text-weight-bold text-primary q-mb-md">
+            Osobni podaci
+          </div>
+
+          <div class="q-mb-md">
+            <div class="text-grey-7">Ime i prezime</div>
+            <div class="text-subtitle1">
+              {{ currentUser.ime }} {{ currentUser.prezime }}
+            </div>
+          </div>
+
+          <q-separator class="q-my-md" />
+
+          <div class="q-mb-md">
+            <div class="text-grey-7">Korisničko ime</div>
+            <div class="text-subtitle1">
+              {{ currentUser.korisnickoIme }}
+            </div>
+          </div>
+
+          <q-separator class="q-my-md" />
+
+          <div class="q-mb-md">
+            <div class="text-grey-7">E-mail</div>
+            <div class="text-subtitle1">
+              {{ currentUser.email }}
+            </div>
+          </div>
+
+          <q-separator class="q-my-md" />
+
+          <div>
+            <div class="text-grey-7">Grad</div>
+            <div class="text-subtitle1">
+              {{ currentUser.grad || 'Nije naveden' }}
+            </div>
+          </div>
+
+        </q-card-section>
+
+      </q-card>
 
       <div class="row q-col-gutter-md q-mt-xl">
 
@@ -71,10 +117,21 @@
 </template>
 
 <script setup>
-//
+import { currentUser } from '@/services/auth'
 </script>
 
 <style>
+.page {
+  background-color: #eaf1f8;
+}
+
+.profile-card {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 12px;
+}
+
 h3 {
   color: #263b59;
   font-weight: bold;

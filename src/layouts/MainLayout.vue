@@ -22,14 +22,17 @@
           <q-item-section>Početna</q-item-section>
         </q-item>
         <template v-if="!currentUser">
-          <q-item clickable to="/prijava" exact>
-            <q-item-section>Prijava</q-item-section>
+          <q-item clickable to="/gradovi" exact>
+            <q-item-section>Gradovi</q-item-section>
+          </q-item>
+          <q-item clickable to="/o-nama" exact>
+            <q-item-section>O nama</q-item-section>
           </q-item>
           <q-item clickable to="/registracija" exact>
             <q-item-section>Registracija</q-item-section>
           </q-item>
-          <q-item clickable to="/gradovi" exact>
-            <q-item-section>Gradovi</q-item-section>
+          <q-item clickable to="/prijava" exact>
+            <q-item-section>Prijava</q-item-section>
           </q-item>
         </template>
         <template v-else>

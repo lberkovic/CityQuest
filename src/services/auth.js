@@ -1,4 +1,3 @@
-
 import { ref } from 'vue'
 
 const USERS_KEY = 'cityquest_users'
@@ -75,6 +74,7 @@ export function login(email, lozinka) {
 
 export function updateProfile(ime, prezime, email, grad) {
   if (!currentUser.value) throw new Error('Niste prijavljeni.');
+  
   const users = readUsers();
   const cleanEmail = email.trim().toLowerCase();
   if (users.some(u => u.email === cleanEmail && u.id !== currentUser.value.id)) {

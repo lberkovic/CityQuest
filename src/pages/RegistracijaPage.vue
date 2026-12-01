@@ -10,7 +10,7 @@
         istraživati gradove, prikupljati bodove i osvajati nagrade.
       </p>
 
-      <q-form @submit="Registriraj" class="q-gutter-md registration-form">
+      <q-form @submit="Registriraj" class="q-gutter-y-md registration-form">
 
         <div class="row q-col-gutter-md">
           <div class="col-6">
