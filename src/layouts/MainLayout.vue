@@ -1,10 +1,18 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header class="bg-grey-9 text-white">
+    <q-header class="blue text-white">
       <q-toolbar>
         <q-btn flat round dense icon="menu" @click="drawer = !drawer" />
         <q-toolbar-title>CITYQUEST</q-toolbar-title>
-        <span v-if="currentUser">Bok, {{ currentUser.ime }}</span>
+        <span v-if="currentUser">Dobrodošli, {{ currentUser.ime }}!</span>
+        <q-btn
+         v-if="currentUser"
+         color="white" text-color="black"
+         label="Odjava" class="q-ml-md"
+         @click="odjavi"
+        />
+
+        
       </q-toolbar>
     </q-header>
     <q-drawer v-model="drawer" show-if-above bordered>
@@ -29,9 +37,6 @@
             clickable :to="item.to" exact>
             <q-item-section>{{ item.label }}</q-item-section>
           </q-item>
-          <q-item clickable @click="odjavi">
-            <q-item-section>Odjava</q-item-section>
-          </q-item>
         </template>
       </q-list>
     </q-drawer>
@@ -48,16 +53,8 @@ const router = useRouter();
 const drawer = ref(false);
 const privateMenu = [
   {
-    label: 'Profil',
-    to: '/profil'
-  },
-  {
-    label: 'Partneri',
-    to: '/partneri'
-  },
-  {
-    label: 'O nama',
-    to: '/o-nama'
+    label: 'Rute',
+    to: '/rute'
   },
   {
     label: 'Ljestvica',
@@ -68,8 +65,16 @@ const privateMenu = [
     to: '/nagrade'
   },
   {
-    label: 'Rute',
-    to: '/rute'
+    label: 'Partneri',
+    to: '/partneri'
+  },
+  {
+    label: 'O nama',
+    to: '/o-nama'
+  },
+  {
+    label: 'Profil',
+    to: '/profil'
   }
   
 ];

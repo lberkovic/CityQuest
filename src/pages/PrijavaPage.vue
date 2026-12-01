@@ -34,7 +34,7 @@
           <q-btn
             type="submit"
             label="Prijavi se"
-            color="dark"
+            color="primary"
           />
         </div>
 
@@ -87,13 +87,13 @@
         <q-btn
           flat
           label="Odustani"
-          color="grey"
+          color="dark"
           v-close-popup
         />
 
         <q-btn
           label="Pošalji"
-          color="dark"
+          color="primary"
           type="submit"
         />
       </q-card-actions>
