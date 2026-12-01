@@ -6,22 +6,22 @@
       Istražite njihovu ponudu i otkrijte pogodnosti koje možete ostvariti korištenjem aplikacije.
     </p>
     <div class="q-pa-md row items-start q-gutter-md">
-      <q-card class="my-card">
+      <q-card class="my-card column">
         <q-img 
           src="src/assets/KingsStation.jpg"
           height="450px">
-          <div class="absolute-bottom text-h6 text-left"> King's Caffe Smash Station </div>
+          <div class="absolute-bottom text-h6 text-left text-weight-bold"> King's Caffe Smash Station </div>
         </q-img>
 
         <q-card-section>
-          <div class="text-subtitle1">King's Caffe Smash Station nalazi se u Rijeci.</div>
+          <div class="text-subtitle1 text-weight-bold">King's Caffe Smash Station nalazi se u Rijeci.</div>
         </q-card-section>
 
         <q-card-section class="q-pt-none">
           Uživajte u odličnoj atmosferi, ukusnoj hrani i zabavi uz jedinstveni koncept smash tenisa. Posjetite nas u Rijeci!
         </q-card-section>
 
-        <q-card-actions>
+        <q-card-actions class="q-mt-auto">
           <q-btn
             href="https://www.kingscaffe.com/kings-caffe-smash-station"
             target="_blank"
@@ -33,24 +33,84 @@
         </q-card-actions>
       </q-card>
 
-      <q-card class="my-card">
+      <q-card class="my-card column">
         <q-img 
           src="src/assets/muzej.jpg"
           height="450px">
-          <div class="absolute-bottom text-h6 text-left"> Pomorski i povijesni muzej Hrvatskog primorja Rijeka </div>
+          <div class="absolute-bottom text-h6 text-left text-weight-bold"> Pomorski i povijesni muzej Hrvatskog primorja Rijeka </div>
         </q-img>
 
         <q-card-section>
-          <div class="text-subtitle1">Pomorski i povijesni muzej Hrvatskog primorja nalazi se u Rijeci.</div>
+          <div class="text-subtitle1 text-weight-bold">Pomorski i povijesni muzej Hrvatskog primorja nalazi se u Rijeci.</div>
         </q-card-section>
 
         <q-card-section class="q-pt-none">
           Otkrijte bogatu povijest Rijeke i Hrvatskog primorja kroz zanimljive muzejske zbirke, povijesne predmete i kulturnu baštinu. Posjetite muzej i upoznajte prošlost ovog kraja na jedinstven način!
         </q-card-section>
 
-        <q-card-actions>
+        <q-card-actions class="q-mt-auto">
           <q-btn
             href="https://ppmhp.hr/"
+            target="_blank"
+            label="Saznaj više"
+            color="primary"
+            flat
+            icon-right="open_in_new"
+          />
+        </q-card-actions>
+      </q-card>
+
+      <q-card class="my-card column">
+        <q-img 
+          src="src/assets/arena.jpeg"
+          height="450px">
+          <div class="absolute-bottom text-h6 text-left text-weight-bold"> Pulska Arena </div>
+        </q-img>
+
+        <q-card-section>
+          <div class="text-subtitle1 text-weight-bold"> Pulska Arena nalazi se u Puli, u Istri.</div>
+        </q-card-section>
+
+        <q-card-section class="q-pt-none">
+          Posjetite jedan od najpoznatijih rimskih amfiteatara
+          na svijetu. Istražite bogatu povijest Pule i upoznajte
+          impresivnu rimsku arhitekturu koja već stoljećima
+          predstavlja simbol grada.
+        </q-card-section>
+
+        <q-card-actions class="q-mt-auto">
+          <q-btn
+            href="https://www.arenapula.hr/hr/"
+            target="_blank"
+            label="Saznaj više"
+            color="primary"
+            flat
+            icon-right="open_in_new"
+          />
+        </q-card-actions>
+      </q-card>
+    
+      <q-card class="my-card column">
+        <q-img 
+          src="src/assets/zoo.jpeg"
+          height="450px">
+          <div class="absolute-bottom text-h6 text-left text-weight-bold"> Zoološki vrt Grada Zagreba </div>
+        </q-img>
+
+        <q-card-section>
+          <div class="text-subtitle1 text-weight-bold"> Zoološki vrt Grada Zagreba nalazi se u Zgarebu.</div>
+        </q-card-section>
+
+        <q-card-section class="q-pt-none">
+          Istražite raznolik životinjski svijet i upoznajte brojne
+          životinjske vrste iz različitih dijelova svijeta.
+          Uživajte u zanimljivoj i edukativnoj avanturi za sve
+          generacije u jednom od najljepših zelenih dijelova Zagreba!
+        </q-card-section>
+
+        <q-card-actions class="q-mt-auto">
+          <q-btn
+            href="https://zoo.hr/"
             target="_blank"
             label="Saznaj više"
             color="primary"
@@ -85,8 +145,8 @@ p {
 }
 
 .my-card {
-  width: 450px;
-  min-height: 600px;
+  width: 440px;
+  min-height: 700px;
   max-width: 100%;
   border-radius: 12px;
   overflow: hidden;
